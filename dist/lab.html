@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <title>Agent 实验 · AgentLab学习馆</title>
+    <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
+    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
+    <script src="mechanism.js" defer></script>
+    <script src="site.js" defer></script>
+  </head>
+  <body data-page="lab">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="AgentLab学习馆首页"><img src="assets/whale-girl/avatar.webp" width="48" height="48" alt=""><span>AgentLab<small>智能体原理与实践</small></span></a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="basics.html">认识 Agent</a>
+          <a href="context.html">知识体系</a>
+          <a href="applications.html">应用场景</a>
+          <a href="tools.html">资料与本站</a>
+        </nav>
+        <a class="button header-cta" href="lab.html" aria-current="page">打开 Agent 实验</a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="当前位置">
+        <a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">Agent 实验</span>
+      </nav>
+      <section class="hall-heading illustrated-heading compact-heading">
+        <div>
+          <h1>看 Agent 怎样处理你的需求</h1>
+          <p class="lead">像平时使用助手一样说出需求。模型会生成澄清问题与假设回复，再完整展开这一轮的行动、反馈和结果；工具与业务动作均为模拟。</p>
+        </div>
+        <figure>
+          <img src="assets/whale-girl/06-lab.webp" width="1254" height="1254" alt="插画角色抱着任务板，准备接收目标" decoding="async" fetchpriority="high">
+        </figure>
+      </section>
+      <section class="mechanism-lab" aria-labelledby="mechanism-heading">
+        <div class="mechanism-heading">
+          <h2 id="mechanism-heading">处理过程，完整展开</h2>
+          <p>模型可以真实生成；流程中的工具与业务动作均为模拟</p>
+        </div>
+        <div class="mechanism-layout">
+          <aside class="mechanism-sidebar">
+            <form id="mechanism-form" class="mechanism-form">
+              <label for="mechanism-goal">有什么想让 Agent 帮忙的？</label><textarea id="mechanism-goal" maxlength="1500" rows="3" required placeholder="比如：帮我安排周末一天的活动……"></textarea>
+              <div class="mechanism-chat-actions">
+                <button class="button" id="mechanism-generate" type="submit">开始整轮演示</button><button class="text-button" id="mechanism-new-topic" type="button">新话题</button>
+              </div>
+              <p id="mechanism-status" role="status">不用填写条件表。点一次发送，模型会一次生成整轮过程；澄清与补充都由模型模拟。</p>
+            </form>
+            <nav class="demo-topics" aria-label="示例需求">
+              <button type="button" data-demo-topic="knowledge" aria-pressed="false"><strong>写活动介绍</strong><small>“帮我写旧书交换活动介绍”</small></button>
+              <button type="button" data-demo-topic="action" aria-pressed="false"><strong>安排周末</strong><small>“帮我安排一天的活动”</small></button>
+              <button type="button" data-demo-topic="collaboration" aria-pressed="false"><strong>筹备读书会</strong><small>“帮我筹备一次分享会”</small></button>
+              <button type="button" data-demo-topic="improvement" aria-pressed="false"><strong>制定学习计划</strong><small>“我想学 Python”</small></button>
+            </nav>
+          </aside>
+          <div class="mechanism-view">
+            <div class="demo-position">
+              <span id="flow-count">处理过程</span><span>真实模型生成 · 业务动作模拟</span>
+            </div>
+            <p class="flow-caption">“思考”是简短行动说明；假设用户回复、工具、RAG 与结果均为模拟。</p>
+            <div id="flow-welcome" class="demo-welcome">
+              <img src="assets/whale-girl/13-welcome.webp" width="1254" height="1254" alt="插画角色准备听取你的需求" loading="lazy">
+              <h3>从一句需求开始</h3>
+              <p>输入一句需求，就能看到澄清、工具请求、反馈与结果；模拟部分会明确标注。</p>
+            </div>
+            <div id="flow-records" role="log" aria-live="polite" aria-label="完整处理过程">
+            </div>
+          </div>
+        </div>
+        <details class="mechanism-outline">
+          <summary>查看完整知识结构与演示对应关系</summary>
+          <div class="mechanism-index">
+            <a href="context.html#model-guide">模型与提示</a><a href="context.html#context-guide">上下文与记忆</a><a href="context.html#rag-guide">RAG 与知识库</a><a href="context.html#tool-guide">工具、Skills 与协议</a><a href="context.html#paradigm-guide">规划与反思</a><a href="context.html#collaboration-guide">多智能体协作</a><a href="context.html#interaction-guide">多模态与交互</a><a href="context.html#evaluation-guide">Harness 与评估</a><a href="context.html#evolution-guide">训练与持续改进</a><a href="context.html#workflow-guide">Agent 与工作流</a>
+          </div>
+          <p>示例需求不限制输入范围；系统根据具体问题选择相关机制，不是所有 Agent 都必须包含全部扩展能力。本页默认不训练模型、不保存长期记忆，也不启动真实工具或多个 Agent；模型生成的步骤也遵守这一范围。</p>
+        </details>
+      </section>
+      <details class="lab-extra" id="quiz-panel">
+        <summary><strong>理解自测：三道题</strong><b aria-hidden="true">＋</b></summary>
+        <div>
+          <form id="quiz-form">
+            <fieldset>
+<legend>1. 工具调用请求通常由谁真正执行？</legend>
+<label class="choice">
+<input type="radio" name="q0" value="0" required> 模型参数直接执行</label>
+<label class="choice">
+<input type="radio" name="q0" value="1"> 外部程序或工具运行环境</label>
+</fieldset>
+<fieldset>
+<legend>2. 用户偏好和场馆开放时间如何区分？</legend>
+<label class="choice">
+<input type="radio" name="q1" value="0" required> 偏好可作为记忆，开放时间需查询核实</label>
+<label class="choice">
+<input type="radio" name="q1" value="1"> 都作为永不改变的记忆保存</label>
+</fieldset>
+<fieldset>
+<legend>3. 本实验中的模型和工具数据来自哪里？</legend>
+<label class="choice">
+<input type="radio" name="q2" value="0" required> 模型与地点、价格都来自实时服务</label>
+<label class="choice">
+<input type="radio" name="q2" value="1"> 模型真实生成流程，工具请求、检索资料与返回结果均为模拟</label>
+</fieldset>
+<button class="button" type="submit">提交答案</button>
+          </form>
+          <div id="quiz-result" aria-live="polite">
+          </div>
+        </div>
+      </details>
+      <details class="lab-extra">
+        <summary><strong>补充讲解：音频与动画</strong><b aria-hidden="true">＋</b></summary>
+        <div>
+          <div class="grid">
+            <article>
+              <h3>一分钟讲解（英文）</h3>
+              <p>本站制作的英文机器合成讲解，用于理解通用机制。</p>
+              <audio controls preload="metadata" src="assets/agent-intro.wav">浏览器不支持音频播放。</audio>
+              <details>
+                <summary>阅读中文讲解稿</summary>
+                <p>模型根据目标和上下文决定下一步。工具由外部程序执行，并把结果返回上下文。下一轮决策使用这些结果。当任务完成或达到限制，系统停止循环。记忆与知识库承担不同职责。本页接入真实模型生成流程，但其中工具、知识库与业务动作都是模拟，不代表实际执行。</p>
+              </details>
+            </article>
+            <article>
+              <h3>信息流转动画</h3>
+              <img class="diagram" src="assets/agent-loop.svg" width="560" height="400" alt="动画沿模型、工具、上下文循环展示信息流转">
+              <p class="caption">原创SVG动画，支持减少动态效果设置。</p>
+            </article>
+          </div>
+        </div>
+      </details>
+    </main>
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <div>
+            <a class="brand" href="index.html"><span>AgentLab<small>智能体原理与实践</small></span></a>
+            <p>网络工程 · 单人课程设计</p>
+            <p>郎国民 <span class="footer-number">202410411029</span></p>
+          </div>
+          <img class="footer-character" src="assets/whale-girl/15-footer-reader.webp"
+               width="512" height="512" alt="插画角色抱着合上的读本" loading="lazy" decoding="async">
+        </div>
+        <nav class="footer-index" aria-label="页脚导航">
+          <div>
+            <p>继续阅读</p>
+            <a href="context.html">知识体系</a>
+            <a href="basics.html#glossary">术语速查</a>
+          </div>
+          <div>
+            <p>项目资料</p>
+            <a href="tools.html">资料与本站</a>
+            <a href="tools.html#about">关于本站</a>
+            <a href="tools.html#references">来源与许可</a>
+          </div>
+        </nav>
+      </div>
+      <p class="footer-bottom">主要参考 <cite>《深入理解 AI Agent》</cite> 与 <cite>Hello-Agents</cite></p>
+    </footer>
+  </body>
+</html>

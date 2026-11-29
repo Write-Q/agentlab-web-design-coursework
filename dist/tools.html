@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <title>资料与本站 · AgentLab学习馆</title>
+    <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
+    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
+    <script src="site.js" defer></script>
+  </head>
+  <body data-page="tools">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="AgentLab学习馆首页"><img src="assets/whale-girl/avatar.webp" width="48" height="48" alt=""><span>AgentLab<small>智能体原理与实践</small></span></a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="basics.html">认识 Agent</a>
+          <a href="context.html">知识体系</a>
+          <a href="applications.html">应用场景</a>
+          <a href="tools.html" aria-current="page">资料与本站</a>
+        </nav>
+        <a class="button header-cta" href="lab.html">打开 Agent 实验</a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="当前位置">
+        <a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">资料与本站</span>
+      </nav>
+      <section class="hall-heading illustrated-heading">
+        <div>
+          <h1>资料与本站</h1>
+          <p class="lead">把主要教程、官方工具文档和本站说明集中在一起；先找资料，再看这个学习项目如何组织内容。</p>
+          <nav class="cover-actions" aria-label="本页导航">
+            <a class="button" href="#resources">查找资料</a>
+            <a class="text-link" href="#about">关于本站</a>
+          </nav>
+        </div>
+        <figure>
+          <img src="assets/whale-girl/04-tools.webp" width="1600" height="900" alt="插画角色从书架选取资料，手里提着工具箱" decoding="async" fetchpriority="high">
+        </figure>
+      </section>
+      <div class="resource-controls" id="resources">
+        <label for="resource-search">搜索资料与工具</label>
+        <input id="resource-search" type="search" placeholder="输入名称或用途，例如 MCP、编程" autocomplete="off">
+        <div class="filter-bar" role="group" aria-label="资源分类">
+          <button data-resource-filter="all" aria-pressed="true">全部</button>
+          <button data-resource-filter="reading" aria-pressed="false">学习资料</button>
+          <button data-resource-filter="coding" aria-pressed="false">编程助手</button>
+          <button data-resource-filter="protocol" aria-pressed="false">工具协议</button>
+          <button data-resource-filter="automation" aria-pressed="false">自动化</button>
+        </div>
+        <p id="resource-count" class="caption" aria-live="polite">共6项资源</p>
+      </div>
+      <section class="resource-group" data-resource-group>
+        <h2>核心教程</h2>
+        <div class="resource-grid">
+          <article class="resource-card resource-core" id="book" data-resource-category="reading" data-resource-text="深入理解 AI Agent 从模型、上下文与工具出发，理解Agent的设计原理与工程实践。 主要理论参考">
+            <h3>深入理解 AI Agent</h3>
+            <p>从模型、上下文、工具与运行工程出发，理解 Agent 的系统组成。</p>
+            <a class="text-link" href="https://github.com/bojieli/ai-agent-book" target="_blank" rel="noopener">阅读原始教程</a>
+          </article>
+          <article class="resource-card resource-core" id="course" data-resource-category="reading" data-resource-text="Hello-Agents Datawhale 从零开始构建智能体 基础 范式 记忆 上下文 旅行助手 教程">
+            <h3>Hello-Agents</h3>
+            <p>结合经典范式、记忆、上下文和案例，学习 Agent 的行动与反馈。</p>
+            <a class="text-link" href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">阅读原始教程</a>
+          </article>
+        </div>
+      </section>
+      <section class="resource-group" data-resource-group>
+        <h2>工具文档</h2>
+        <div class="resource-grid">
+          <article class="resource-card" id="claude" data-resource-category="coding" data-resource-text="Claude Code 文档 查阅编程助手的使用方式、配置与工具相关说明。 官方文档">
+            <h3>Claude Code 文档</h3>
+            <p>编程助手的使用、配置与工具调用说明。</p>
+            <a class="text-link" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+          <article class="resource-card" id="cursor" data-resource-category="coding" data-resource-text="Cursor 文档 了解编辑器中的Agent、规则和MCP相关功能。 官方文档">
+            <h3>Cursor 文档</h3>
+            <p>编辑器内的 Agent、规则与 MCP 配置说明。</p>
+            <a class="text-link" href="https://cursor.com/docs" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+          <article class="resource-card" id="mcp" data-resource-category="protocol" data-resource-text="MCP 官方文档 理解模型应用如何通过协议连接外部工具与数据源。 协议文档">
+            <h3>MCP 官方文档</h3>
+            <p>模型应用连接外部工具与数据源的协议说明。</p>
+            <a class="text-link" href="https://modelcontextprotocol.io/introduction" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+          <article class="resource-card" id="playwright" data-resource-category="automation" data-resource-text="Playwright 查阅浏览器自动化与网页测试的工具文档。 工具文档">
+            <h3>Playwright</h3>
+            <p>浏览器自动化与网页测试的使用文档。</p>
+            <a class="text-link" href="https://playwright.dev" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+        </div>
+      </section>
+      <p id="resource-empty" class="empty-state" hidden>暂未找到匹配资源。试试更短的关键词，或切换到“全部”。</p>
+      <section class="exhibition-section about-intro" id="about" aria-labelledby="about-heading">
+        <div>
+          <h2 id="about-heading">关于本站</h2>
+          <p>AgentLab 面向刚接触 AI Agent 的同学：先认识模型、上下文和工具，再通过应用场景与一轮教学实验，理解智能体怎样行动。</p>
+          <dl class="profile">
+            <div>
+              <dt>作者</dt>
+              <dd>郎国民 / 202410411029</dd>
+            </div>
+            <div>
+              <dt>项目规模</dt>
+              <dd>单人课程设计 · 六个网页</dd>
+            </div>
+            <div>
+              <dt>实现方式</dt>
+              <dd>原生 HTML、CSS、JavaScript 与 Python 本地服务</dd>
+            </div>
+          </dl>
+        </div>
+        <figure>
+          <img src="assets/whale-girl/12-finished.webp" width="1600" height="900"
+               alt="插画角色在工作室露台完成任务后伸展" loading="lazy" decoding="async">
+        </figure>
+      </section>
+      <section class="exhibition-section site-notes" id="references">
+        <h2>来源与许可</h2>
+        <p class="readable">《深入理解 AI Agent》提供模型、上下文、工具与运行工程的视角；Hello-Agents 补充行动范式、反馈与案例。本站把两者组织成基础、应用与实验三部分。</p>
+        <ul class="reading-list">
+          <li>《深入理解 AI Agent》：<a class="text-link" href="https://github.com/bojieli/ai-agent-book/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0 许可</a></li>
+          <li>Hello-Agents：<a class="text-link" href="https://github.com/datawhalechina/hello-agents/blob/main/LICENSE.txt" target="_blank" rel="noopener">CC BY-NC-SA 4.0 许可</a></li>
+        </ul>
+        <details open>
+          <summary>实验如何运行？</summary>
+          <p>DeepSeek 生成一轮教学流程。澄清问答、工具调用、RAG 片段、记忆和角色协作均为模拟，并在时间线上注明。</p>
+        </details>
+        <details>
+          <summary>插画与多媒体来自哪里？</summary>
+          <p>插画角色参考 dsh-pet 插件已有素材，人形与鲸鱼形态属于同一角色。场景插画由 AI 辅助创作，SVG 图解与动画由本站绘制，英文讲解由系统语音合成。本站随附 <a class="text-link" href="assets/licenses/dsh-pet-MIT.txt">插件素材 MIT 许可与版权声明</a>。</p>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <div>
+            <a class="brand" href="index.html"><span>AgentLab<small>智能体原理与实践</small></span></a>
+            <p>网络工程 · 单人课程设计</p>
+            <p>郎国民 <span class="footer-number">202410411029</span></p>
+          </div>
+          <img class="footer-character" src="assets/whale-girl/15-footer-reader.webp"
+               width="512" height="512" alt="插画角色抱着合上的读本" loading="lazy" decoding="async">
+        </div>
+        <nav class="footer-index" aria-label="页脚导航">
+          <div>
+            <p>继续阅读</p>
+            <a href="context.html">知识体系</a>
+            <a href="basics.html#glossary">术语速查</a>
+          </div>
+          <div>
+            <p>项目资料</p>
+            <a href="tools.html">资料与本站</a>
+            <a href="tools.html#about">关于本站</a>
+            <a href="tools.html#references">来源与许可</a>
+          </div>
+        </nav>
+      </div>
+      <p class="footer-bottom">主要参考 <cite>《深入理解 AI Agent》</cite> 与 <cite>Hello-Agents</cite></p>
+    </footer>
+  </body>
+</html>

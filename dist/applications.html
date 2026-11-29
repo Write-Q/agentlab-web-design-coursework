@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <title>应用场景 · AgentLab学习馆</title>
+    <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
+    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
+  </head>
+  <body data-page="applications">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="AgentLab学习馆首页"><img src="assets/whale-girl/avatar.webp" width="48" height="48" alt=""><span>AgentLab<small>智能体原理与实践</small></span></a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="basics.html">认识 Agent</a>
+          <a href="context.html">知识体系</a>
+          <a href="applications.html" aria-current="page">应用场景</a>
+          <a href="tools.html">资料与本站</a>
+        </nav>
+        <a class="button header-cta" href="lab.html">打开 Agent 实验</a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="当前位置">
+        <a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">应用场景</span>
+      </nav>
+      <section class="hall-heading illustrated-heading">
+        <div>
+          <h1>Agent 可以应用在哪里？</h1>
+          <p class="lead">先看它以什么方式接触世界，再看它承担什么任务；同一项能力，换一个环境，就是另一种产品。</p>
+        </div>
+        <figure>
+          <img src="assets/whale-girl/09-archive.webp" width="1600" height="900" alt="插画角色整理不同来源的资料，探索任务与信息之间的联系" decoding="async" fetchpriority="high">
+        </figure>
+      </section>
+      <section class="application-overview" aria-labelledby="environment-heading">
+        <h2 id="environment-heading">三个应用环境</h2>
+        <div class="application-environments">
+          <article>
+            <h3>信息与知识</h3>
+            <p>在文档、数据与知识之间检索、比较、整理和生成内容。</p>
+            <p class="caption">例如科研调研、商业分析、教育与内容创作。</p>
+          </article>
+          <article>
+            <h3>数字工具与业务系统</h3>
+            <p>通过接口或界面读取状态、执行操作，再依据返回结果调整下一步。</p>
+            <p class="caption">例如软件开发、企业业务、客户服务与个人事务。</p>
+          </article>
+          <article>
+            <h3>物理与仿真环境</h3>
+            <p>用传感器或仿真获得现场信息，再通过执行机构把决策变成动作。</p>
+            <p class="caption">例如机器人操作、仓储搬运与仿真任务。</p>
+          </article>
+        </div>
+      </section>
+      <section class="application-overview" aria-labelledby="task-heading">
+        <h2 id="task-heading">六类任务，跨越不同领域</h2>
+        <p class="readable">行业决定服务谁，任务决定需要什么能力；真实产品通常同时组合几类任务。</p>
+        <div class="application-table-wrap">
+          <table class="application-table">
+            <caption>Agent 应用任务概览</caption>
+            <thead>
+              <tr>
+                <th scope="col">任务类型</th>
+                <th scope="col">核心工作</th>
+                <th scope="col">跨领域例子</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">研究分析</th>
+                <td>获取资料、比较证据、分析数据并形成结论。</td>
+                <td>文献调研、市场研究、生产数据分析。</td>
+              </tr>
+              <tr>
+                <th scope="row">规划决策</th>
+                <td>围绕目标与约束提出方案，并根据反馈调整。</td>
+                <td>学习安排、排产建议、物流调度方案。</td>
+              </tr>
+              <tr>
+                <th scope="row">内容生产</th>
+                <td>组织素材，生成、编辑和检查不同形式的内容。</td>
+                <td>教学材料、产品文案、设计稿与多媒体内容。</td>
+              </tr>
+              <tr>
+                <th scope="row">操作执行</th>
+                <td>调用工具或环境接口，把选择转化为实际操作。</td>
+                <td>修改软件、处理业务记录、执行机器人动作。</td>
+              </tr>
+              <tr>
+                <th scope="row">监测维护</th>
+                <td>持续观察状态，发现异常并触发排查或处理。</td>
+                <td>服务巡检、设备状态监测、故障排查。</td>
+              </tr>
+              <tr>
+                <th scope="row">协同交互</th>
+                <td>与人或其他 Agent 沟通、交接信息和协调任务。</td>
+                <td>客户服务、团队任务交接、多角色评审。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">这些类别可以组合：物流助手既需要规划，也可能需要操作执行与状态监测。</p>
+      </section>
+      <section class="application-overview" id="collaboration">
+        <h2>与本站实验怎样对应？</h2>
+        <p class="readable">本站的示例任务分别对应研究分析、规划决策和计算核验。它们是简化后的教学场景，用来观察模型、上下文与工具怎样配合，而不是完整业务系统。</p>
+        <p class="readable" id="collaborative-case">单个 Agent 或多智能体协作，都是组织上述任务的方式。是否拆分角色，应由任务需要决定。</p>
+        <a class="button" href="lab.html">打开 Agent 实验</a>
+      </section>
+      <details class="source-note application-sources">
+        <summary>本页参考与分类说明</summary>
+        <p>三个应用环境与六类任务由本站归纳，用于概述应用范围；两份核心教程作为系统组成与行动框架的依据。</p>
+        <ul>
+          <li>
+            <a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter1.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 入门与系统组成</a>
+          </li>
+          <li>
+            <a href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">Hello-Agents · 应用、经典范式与实践案例</a>
+          </li>
+          <li>
+            <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents · 工作流、智能体与应用实践</a>
+          </li>
+        </ul>
+      </details>
+    </main>
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <div>
+            <a class="brand" href="index.html"><span>AgentLab<small>智能体原理与实践</small></span></a>
+            <p>网络工程 · 单人课程设计</p>
+            <p>郎国民 <span class="footer-number">202410411029</span></p>
+          </div>
+          <img class="footer-character" src="assets/whale-girl/15-footer-reader.webp"
+               width="512" height="512" alt="插画角色抱着合上的读本" loading="lazy" decoding="async">
+        </div>
+        <nav class="footer-index" aria-label="页脚导航">
+          <div>
+            <p>继续阅读</p>
+            <a href="context.html">知识体系</a>
+            <a href="basics.html#glossary">术语速查</a>
+          </div>
+          <div>
+            <p>项目资料</p>
+            <a href="tools.html">资料与本站</a>
+            <a href="tools.html#about">关于本站</a>
+            <a href="tools.html#references">来源与许可</a>
+          </div>
+        </nav>
+      </div>
+      <p class="footer-bottom">主要参考 <cite>《深入理解 AI Agent》</cite> 与 <cite>Hello-Agents</cite></p>
+    </footer>
+  </body>
+</html>

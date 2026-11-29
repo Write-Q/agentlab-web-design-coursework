@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <title>知识体系 · AgentLab学习馆</title>
+    <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
+    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
+  </head>
+  <body data-page="context">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="AgentLab学习馆首页"><img src="assets/whale-girl/avatar.webp" width="48" height="48" alt=""><span>AgentLab<small>智能体原理与实践</small></span></a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="basics.html">认识 Agent</a>
+          <a href="context.html" aria-current="page">知识体系</a>
+          <a href="applications.html">应用场景</a>
+          <a href="tools.html">资料与本站</a>
+        </nav>
+        <a class="button header-cta" href="lab.html">打开 Agent 实验</a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="当前位置">
+        <a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">知识体系</span>
+      </nav>
+      <section class="hall-heading illustrated-heading">
+        <div>
+          <h1>Agent 知识体系</h1>
+          <p class="lead">从模型、上下文和工具出发，沿着知识、行动、协作与评估，理解一个 Agent 系统怎样运转。</p>
+        </div>
+        <figure>
+          <img src="assets/whale-girl/05-reading.webp" width="1600" height="900" alt="插画角色阅读资料，整理系统之间的联系" decoding="async" fetchpriority="high">
+        </figure>
+      </section>
+      <div class="knowledge-layout" id="learning-path">
+        <nav class="reading-nav" aria-label="知识主题">
+          <a href="basics.html#components">先看系统组成</a>
+          <a href="#model-guide">模型与提示</a>
+          <a href="#context-guide">上下文与记忆</a>
+          <a href="#rag-guide">RAG 与知识库</a>
+          <a href="#tool-guide">工具与 MCP</a>
+          <a href="#paradigm-guide">规划与反思</a>
+          <a href="#collaboration-guide">多智能体协作</a>
+          <a href="#interaction-guide">交互与应用形态</a>
+          <a href="#evaluation-guide">运行与评估</a>
+          <a href="#evolution-guide">训练与持续改进</a>
+          <a href="#workflow-guide">Agent 与工作流</a>
+        </nav>
+        <div class="knowledge-body">
+          <article class="knowledge-article" id="model-guide">
+            <h2>模型与提示：判断从哪里来？</h2>
+            <p class="knowledge-deck">模型不直接“做任务”，它读取当前信息，决定下一步是回答、请求工具，还是先追问；提示词规定它如何理解任务。</p>
+            <p>模型能力、上下文窗口、工具调用支持、速度与成本，都会影响系统表现。Token 是模型处理内容的基本单位，窗口有限，因此每一轮都要挑选真正相关的信息。</p>
+            <p>用户可以用日常语言提出需求，系统从中提取目标与条件；缺少关键信息时，应先澄清，而不是替用户猜。提示词说明行为边界、可用工具与输出格式，例子能帮助模型理解要求；事实和操作结果仍要由资料或工具核验。</p>
+            <p class="knowledge-example">从任务需求选择模型，再补齐上下文和工具；不能只凭模型名字判断系统是否能完成任务。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md" target="_blank" rel="noopener">Hello-Agents · 大语言模型基础</a> · <a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter2.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 提示与上下文</a></p>
+          </article>
+          <article class="knowledge-article" id="context-guide">
+            <h2>上下文与记忆：本轮需要什么信息？</h2>
+            <p class="knowledge-deck">上下文是这一轮摆在模型眼前的工作台；记忆则让有用信息跨任务留下来。</p>
+            <dl class="concept-comparison">
+              <div>
+                <dt>上下文</dt>
+                <dd>本轮任务、规则、对话与工具结果。要先筛选、组织，必要时压缩。</dd>
+              </div>
+              <div>
+                <dt>记忆</dt>
+                <dd>保存偏好与经历，在相关任务中取回，再放进当前上下文；旧信息同样需要校正。</dd>
+              </div>
+              <div>
+                <dt>知识库</dt>
+                <dd>把外部文档组织成可检索的资料；存进知识库，不等于模型已经读到。</dd>
+              </div>
+            </dl>
+            <p class="knowledge-example">例如研究助手：问题与约束放在上下文中，长期研究偏好可以记住，论文与项目文档则按需检索。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter2.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 上下文工程</a> · <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md" target="_blank" rel="noopener">Hello-Agents · 记忆与检索</a></p>
+          </article>
+          <article class="knowledge-article" id="rag-guide">
+            <h2>RAG：让回答有资料可依</h2>
+            <p class="knowledge-deck">检索增强生成：先找相关证据，再让模型依据证据组织回答。它解决“依据从哪里来”，不保证模型一定正确。</p>
+            <div class="rag-stages">
+              <div>
+                <h3>准备知识</h3>
+                <p>解析文档、切分片段、建立索引，同时保留出处。</p>
+              </div>
+              <div>
+                <h3>检索证据</h3>
+                <p>围绕问题找相关片段，可用关键词、向量或混合检索，再做筛选。</p>
+              </div>
+              <div>
+                <h3>结合资料生成</h3>
+                <p>把问题与片段一起放入上下文，生成能回到出处的回答。</p>
+              </div>
+            </div>
+            <p class="knowledge-example">例如项目文档问答：先找到安装与启动说明，再依据这些片段回答“项目怎样运行”。资料没写到的内容，应明确说明。</p>
+            <div class="rag-distinction">
+              <p><strong>普通 RAG</strong>通常按既定流程检索与生成。</p>
+              <p><strong>Agentic RAG</strong>让 Agent 按任务决定何时检索、怎样改写查询，以及是否继续查证。</p>
+            </div>
+            <p>RAG 是一种知识获取方式，可以被 Agent 当作工具使用；检索问答也可以独立存在。检索命中仍需检查相关性、时效与来源。</p>
+            <p class="implementation-note">本站实验目前检索的是两份教程的人工章节索引，没有对全文进行分块与向量检索；这里讲解原理，不将现有实验称为完整 RAG 系统。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter3.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 知识库与 RAG</a> · <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md" target="_blank" rel="noopener">Hello-Agents · 记忆与检索 §8.3</a></p>
+          </article>
+          <article class="knowledge-article" id="tool-guide">
+            <h2>工具与 MCP：把选择变成动作</h2>
+            <p class="knowledge-deck">模型只提出请求；检查与执行由外部程序完成，结果再回到上下文。请求、执行、返回是三个不同阶段。</p>
+            <p>工具可以检索、计算、访问软件或操作环境。一次调用要看清工具名、参数、执行状态和实际结果；发出请求，不等于已经完成操作。</p>
+            <p><strong>MCP</strong>统一的是“怎样连接工具与资源”；选哪个工具、结果是否可信，仍由整个 Agent 系统判断。</p>
+            <p>工具调用描述“执行什么”，<strong>Skills</strong>可组织任务规程；MCP 连接工具与资源，<strong>A2A</strong>等协议用于 Agent 之间的通信。协议与规程并不代替执行程序。</p>
+            <p class="knowledge-example">例如预算任务：时间线分别展示费用工具的模拟请求与返回，再说明模型如何依据反馈调整方案。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter4.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 工具与 MCP</a> · <a href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">Hello-Agents · 通信协议</a></p>
+          </article>
+          <article class="knowledge-article" id="paradigm-guide">
+            <h2>规划与反思：怎样组织行动？</h2>
+            <p class="knowledge-deck">规划、执行与反思不是互斥选项，而是可以按任务组合的行动策略。</p>
+            <dl class="concept-comparison">
+              <div>
+                <dt>ReAct</dt>
+                <dd>决策、行动与观察交替进行，利用反馈选择下一步。</dd>
+              </div>
+              <div>
+                <dt>Plan-and-Solve</dt>
+                <dd>先提出计划，再执行分解后的任务；计划仍需结合实际结果调整。</dd>
+              </div>
+              <div>
+                <dt>Reflection</dt>
+                <dd>检查已有结果并修订，需要外部证据或核验支持。</dd>
+              </div>
+            </dl>
+            <p class="knowledge-example">一次费用校验体现了反馈的作用，但不能据此宣称系统已经完整实现所有规划与反思范式。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md" target="_blank" rel="noopener">Hello-Agents · 经典范式</a></p>
+          </article>
+          <article class="knowledge-article" id="collaboration-guide">
+            <h2>多智能体协作：怎样分工与交接？</h2>
+            <p class="knowledge-deck">拆分角色容易，难的是让信息、权限和交付标准在角色之间顺畅流动。</p>
+            <p>可以由一个管理者分配任务，也可以由多个角色独立分析后汇总。需要约定各自目标、可用工具、共享信息、交付格式与结束条件。</p>
+            <p>增加角色也会增加沟通开销、上下文重复与协调难度。适合并行或需要不同视角的任务，才值得拆分。</p>
+            <p class="knowledge-example">例如调研任务：检索角色收集证据，分析角色比较观点，审阅角色检查出处与遗漏。本站未运行多 Agent；流程演示中的多个角色属于模型模拟。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter10.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 多 Agent 协作</a> · <a href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">Hello-Agents · 综合案例</a></p>
+          </article>
+          <article class="knowledge-article" id="interaction-guide">
+            <h2>交互与应用形态：Agent 怎样接触环境？</h2>
+            <p class="knowledge-deck">Agent 接触世界的方式不只文字：代码、界面、图像、声音与传感器，都是观察和行动的入口。</p>
+            <dl class="concept-comparison">
+              <div>
+                <dt>Coding Agent</dt>
+                <dd>读取与修改代码，调用测试或命令工具，用执行结果检验修改。</dd>
+              </div>
+              <div>
+                <dt>GUI / Computer Use</dt>
+                <dd>读取页面或屏幕状态，通过点击、输入等动作使用软件。</dd>
+              </div>
+              <div>
+                <dt>多模态与具身</dt>
+                <dd>接收图像、语音或传感器信息，通过软件接口、仿真或执行机构行动。</dd>
+              </div>
+            </dl>
+            <p>这些形态扩展了观察和动作空间，仍要组织模型、上下文、工具与反馈。具体行业用途可在应用场景页查看。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter5.md" target="_blank" rel="noopener">《深入理解 AI Agent》· Coding Agent</a> · <a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter6.md" target="_blank" rel="noopener">交互与观察、动作空间</a></p>
+          </article>
+          <article class="knowledge-article" id="evaluation-guide">
+            <h2>运行与评估：怎样证明任务完成？</h2>
+            <p class="knowledge-deck">Harness 把上下文、工具、状态和停止条件组织成一次可运行的过程；评估则检查它是否真的完成了任务。</p>
+            <dl class="concept-comparison">
+              <div>
+                <dt>看结果</dt>
+                <dd>目标与约束是否满足？依据能否核验？</dd>
+              </div>
+              <div>
+                <dt>看过程</dt>
+                <dd>工具是否真正执行？失败、重试与结束是否如实记录？</dd>
+              </div>
+              <div>
+                <dt>看开销</dt>
+                <dd>耗时与调用次数是否合理？在多组任务中表现是否稳定？</dd>
+              </div>
+            </dl>
+            <p>构建系统可以采用原生代码、Agent 框架或低代码平台，关键仍是明确模块与数据流。运行程序需要管理工具权限、状态、超时和次数上限，记录日志并处理失败。检索材料属于参考数据，不能直接成为越权操作的指令。</p>
+            <p class="knowledge-example">流程演示展示模型生成的教学步骤，不能据此评估真实任务成功率。本页不执行业务工具；演示中的核验结论仍是模拟，不代表现实任务已经完成。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter7.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 评估</a> · <a href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">Hello-Agents · 性能评估</a></p>
+          </article>
+          <article class="knowledge-article" id="evolution-guide">
+            <h2>训练与持续改进：怎样让系统变好？</h2>
+            <p class="knowledge-deck">让系统变好，不只有“训练模型”一种办法；资料、提示、工具和流程都可以先改进。</p>
+            <dl class="concept-comparison">
+              <div>
+                <dt>系统改进</dt>
+                <dd>从运行记录和失败案例出发，更新资料、提示、工具或流程，再用评估任务验证。</dd>
+              </div>
+              <div>
+                <dt>SFT</dt>
+                <dd>利用输入与示范输出训练模型，使行为更符合格式与任务要求。</dd>
+              </div>
+              <div>
+                <dt>RL / Agentic RL</dt>
+                <dd>利用任务环境和奖励反馈训练策略，改进动作选择；效果依赖奖励、数据和环境。</dd>
+              </div>
+            </dl>
+            <p>更新知识库、保留会话与训练模型是不同的事。应用也可以使用已有模型，不自行训练；完成一次任务并不意味着模型参数自动改变。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter8.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 模型后训练</a> · <a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter9.md" target="_blank" rel="noopener">持续进化</a></p>
+          </article>
+          <article class="knowledge-article" id="workflow-guide">
+            <h2>Agent 与工作流：谁决定下一步？</h2>
+            <p class="knowledge-deck">决定下一步的是程序，还是模型？这是区分工作流与自主 Agent 的关键。</p>
+            <p><strong>聊天界面</strong>是一种交互形式，背后可能是问答、工作流或 Agent。</p>
+            <p><strong>工作流</strong>主要按程序预先规定的步骤与分支推进；<strong>自主 Agent</strong>可在运行时选择下一步，并根据观察调整。两者可以组合。</p>
+            <p>多模态、Computer Use、模型后训练和持续进化，也可以扩展 Agent 的能力；具体采用哪些技术，应由任务需要决定。</p>
+            <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book" target="_blank" rel="noopener">《深入理解 AI Agent》· 入门与全书结构</a> · <a href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">Hello-Agents · 基础与实践</a></p>
+          </article>
+        </div>
+      </div>
+      <section class="next-stop">
+        <div>
+          <h2>在实验里，对照观察</h2>
+          <p>从目标、工具调用和反馈，找到这些概念在实际运行中的位置。</p>
+        </div>
+        <a class="button" href="lab.html">打开 Agent 实验</a>
+      </section>
+    </main>
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <div>
+            <a class="brand" href="index.html"><span>AgentLab<small>智能体原理与实践</small></span></a>
+            <p>网络工程 · 单人课程设计</p>
+            <p>郎国民 <span class="footer-number">202410411029</span></p>
+          </div>
+          <img class="footer-character" src="assets/whale-girl/15-footer-reader.webp"
+               width="512" height="512" alt="插画角色抱着合上的读本" loading="lazy" decoding="async">
+        </div>
+        <nav class="footer-index" aria-label="页脚导航">
+          <div>
+            <p>继续阅读</p>
+            <a href="context.html">知识体系</a>
+            <a href="basics.html#glossary">术语速查</a>
+          </div>
+          <div>
+            <p>项目资料</p>
+            <a href="tools.html">资料与本站</a>
+            <a href="tools.html#about">关于本站</a>
+            <a href="tools.html#references">来源与许可</a>
+          </div>
+        </nav>
+      </div>
+      <p class="footer-bottom">主要参考 <cite>《深入理解 AI Agent》</cite> 与 <cite>Hello-Agents</cite></p>
+    </footer>
+  </body>
+</html>
