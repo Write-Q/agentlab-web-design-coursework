@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，通过固定案例观察行动与反馈。">
     <title>认识 Agent · AgentLab学习馆</title>
     <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
-    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
+    <link rel="stylesheet" href="whale-girl.css?v=static-7">
   </head>
   <body data-page="basics">
     <a class="skip" href="#main">跳到正文</a>
@@ -76,7 +76,27 @@
               <p>程序负责准备输入、执行工具请求、记录结果，并处理错误和停止条件。围绕模型组织这些工作的部分，可以从 Harness 的角度理解。</p>
             </details>
           </div>
-          <img src="assets/agent-loop.svg" width="560" height="400" loading="lazy" alt="沿模型、工具与上下文循环的信息流动画">
+          <svg class="agent-loop" role="img" aria-label="沿模型、工具与上下文循环的信息流动画" xmlns="http://www.w3.org/2000/svg" width="560" height="400" viewBox="0 0 560 400">
+            <style>.agent-loop text{font-family:Microsoft YaHei,sans-serif;fill:#163a5c}.agent-loop .small{font-size:13px;fill:#66737d}.agent-loop .title{font-size:22px}.agent-loop .dot{fill:#e8f45a}@media(prefers-reduced-motion:reduce){.agent-loop .dot{display:none}}</style>
+            <path d="M160 120 H400 Q460 120 460 180 V240 Q460 290 400 290 H160 Q100 290 100 240 V180 Q100 120 160 120Z" stroke="#a6b4c3" stroke-width="2" fill="none"/>
+            <path d="M320 115l8 5-8 5M335 285l-8 5 8 5" stroke="#a6b4c3" fill="none"/>
+            <circle class="dot" r="8">
+            <animateMotion dur="8s" repeatCount="indefinite" path="M160 120 H400 Q460 120 460 180 V240 Q460 290 400 290 H160 Q100 290 100 240 V180 Q100 120 160 120Z"/>
+            </circle>
+            <rect x="30" y="170" width="140" height="75" rx="3" fill="#fbf8ef" stroke="#b9c4d0"/>
+            <text x="100" y="202" text-anchor="middle" class="title">上下文</text>
+            <text x="100" y="225" text-anchor="middle" class="small">观察 · 目标 · 状态</text>
+            <rect x="210" y="80" width="140" height="75" rx="3" fill="#1d3bff"/>
+            <text x="280" y="112" text-anchor="middle" style="fill:#fff" class="title">模型</text>
+            <text x="280" y="135" text-anchor="middle" style="fill:#e8f45a" class="small">理解与决策</text>
+            <rect x="390" y="170" width="140" height="75" rx="3" fill="#fbf8ef" stroke="#b9c4d0"/>
+            <text x="460" y="202" text-anchor="middle" class="title">工具</text>
+            <text x="460" y="225" text-anchor="middle" class="small">查询 · 执行动作</text>
+            <text x="280" y="210" text-anchor="middle" style="font-family:Georgia;font-size:38px">Agent</text>
+            <text x="280" y="236" text-anchor="middle" class="small">观察 / 决策 / 行动</text>
+            <text x="280" y="324" text-anchor="middle" class="small">工具结果返回上下文，进入下一轮决策</text>
+            <text x="280" y="365" text-anchor="middle" style="font-size:10px;letter-spacing:3px">AGENTLAB / CONCEPT MAP</text>
+          </svg>
         </div>
         <details class="source-note">
           <summary>本页参考资料</summary>
@@ -211,7 +231,7 @@
             <dl>
               <div>
                 <dt>任务实验调用了真实AI吗？</dt>
-                <dd>主实验可调用 DeepSeek 生成流程演示，其中动作与工具返回均为模拟。预设讲解不调用模型；工具请求与检索返回在时间线中明确标为模拟。未配置密钥时不会生成伪装的模型答复。<a href="lab.html">查看相关内容</a></dd>
+                <dd>实验页使用固定教学案例，从请求、查询、反馈到输出均由页面上的预设内容说明。<a href="lab.html">查看相关内容</a></dd>
               </div>
               <div>
                 <dt>为什么低预算会触发行程调整？</dt>

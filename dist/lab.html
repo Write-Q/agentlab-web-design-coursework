@@ -3,12 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，通过固定案例观察行动与反馈。">
     <title>Agent 实验 · AgentLab学习馆</title>
     <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
-    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
-    <script src="mechanism.js" defer></script>
-    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="whale-girl.css?v=static-7">
+    <script src="site.js?v=static-3" defer></script>
   </head>
   <body data-page="lab">
     <a class="skip" href="#main">跳到正文</a>
@@ -31,54 +30,106 @@
       </nav>
       <section class="hall-heading illustrated-heading compact-heading">
         <div>
-          <h1>看 Agent 怎样处理你的需求</h1>
-          <p class="lead">像平时使用助手一样说出需求。模型会生成澄清问题与假设回复，再完整展开这一轮的行动、反馈和结果；工具与业务动作均为模拟。</p>
+          <h1>看 Agent 怎样完成一项任务</h1>
+          <p class="lead">跟着编程 Agent 做一个文档问答功能，看看它怎样查资料、用证据回答，再用测试发现问题。</p>
         </div>
         <figure>
           <img src="assets/whale-girl/06-lab.webp" width="1254" height="1254" alt="插画角色抱着任务板，准备接收目标" decoding="async" fetchpriority="high">
         </figure>
       </section>
       <section class="mechanism-lab" aria-labelledby="mechanism-heading">
-        <div class="mechanism-heading">
-          <h2 id="mechanism-heading">处理过程，完整展开</h2>
-          <p>模型可以真实生成；流程中的工具与业务动作均为模拟</p>
-        </div>
-        <div class="mechanism-layout">
-          <aside class="mechanism-sidebar">
-            <form id="mechanism-form" class="mechanism-form">
-              <label for="mechanism-goal">有什么想让 Agent 帮忙的？</label><textarea id="mechanism-goal" maxlength="1500" rows="3" required placeholder="比如：帮我安排周末一天的活动……"></textarea>
-              <div class="mechanism-chat-actions">
-                <button class="button" id="mechanism-generate" type="submit">开始整轮演示</button><button class="text-button" id="mechanism-new-topic" type="button">新话题</button>
-              </div>
-              <p id="mechanism-status" role="status">不用填写条件表。点一次发送，模型会一次生成整轮过程；澄清与补充都由模型模拟。</p>
-            </form>
-            <nav class="demo-topics" aria-label="示例需求">
-              <button type="button" data-demo-topic="knowledge" aria-pressed="false"><strong>写活动介绍</strong><small>“帮我写旧书交换活动介绍”</small></button>
-              <button type="button" data-demo-topic="action" aria-pressed="false"><strong>安排周末</strong><small>“帮我安排一天的活动”</small></button>
-              <button type="button" data-demo-topic="collaboration" aria-pressed="false"><strong>筹备读书会</strong><small>“帮我筹备一次分享会”</small></button>
-              <button type="button" data-demo-topic="improvement" aria-pressed="false"><strong>制定学习计划</strong><small>“我想学 Python”</small></button>
-            </nav>
-          </aside>
-          <div class="mechanism-view">
-            <div class="demo-position">
-              <span id="flow-count">处理过程</span><span>真实模型生成 · 业务动作模拟</span>
-            </div>
-            <p class="flow-caption">“思考”是简短行动说明；假设用户回复、工具、RAG 与结果均为模拟。</p>
-            <div id="flow-welcome" class="demo-welcome">
-              <img src="assets/whale-girl/13-welcome.webp" width="1254" height="1254" alt="插画角色准备听取你的需求" loading="lazy">
-              <h3>从一句需求开始</h3>
-              <p>输入一句需求，就能看到澄清、工具请求、反馈与结果；模拟部分会明确标注。</p>
-            </div>
-            <div id="flow-records" role="log" aria-live="polite" aria-label="完整处理过程">
-            </div>
+        <h2 id="mechanism-heading">案例：开发一个文档问答 Agent</h2>
+        <blockquote class="case-request">给 Python 项目做一个内部文档问答 Agent。它要按当前版本回答，给关键命令附上出处，查不到可靠资料时如实说明。</blockquote>
+        <p class="case-note">编程 Agent 负责开发，问答 Agent 负责查资料和回答。工具请求、项目文件和测试结果均为预设示例。</p>
+        <div class="case-player">
+          <p id="case-progress" role="status" hidden></p>
+          <ol class="case-steps" id="case-steps">
+            <li>
+              <h3>接到开发需求</h3>
+              <p>新同事照着旧教程执行 <code>python main.py</code>，服务没启动。他的问题是「v2.1 的服务怎么启动？旧命令还适用吗？」</p>
+              <p>开发目标是让文档问答 Agent 查项目文档，给出当前版本的启动命令和出处。</p>
+              <p class="case-mechanisms">本步机制 · 目标与交互</p>
+            </li>
+            <li>
+              <h3>确认规则，记住本轮约定</h3>
+              <p><strong>模拟追问</strong>：按哪个版本回答？只找到旧文档时怎么办？</p>
+              <p><strong>模拟回复</strong>：按项目的 <code>VERSION</code> 文件确认版本。最多检索两次，只查到旧资料就提示依据不足。回答先给命令，再列出处。</p>
+              <p class="case-mechanisms">本步机制 · 澄清、会话记忆</p>
+            </li>
+            <li>
+              <h3>拆解改动并安排验收</h3>
+              <p>编程 Agent 把文档检索、问答流程和测试拆开。<code>docs_agent.py</code> 读取版本，向模型提供用户问题、回答规则和检索结果。运行器记录检索次数，限制为最多两次。</p>
+              <p>验收先看三件事：新旧文档冲突时选对版本、引用只能来自检索结果、缺少当前资料时如实提示。</p>
+              <p class="case-mechanisms">本步机制 · 规划、模型上下文、运行约束（Harness）</p>
+            </li>
+            <li>
+              <h3>读取项目文件，确定当前版本</h3>
+              <p>编程 Agent 请求读取项目版本和已有启动指南。模拟读到以下内容，旧指南留作测试数据。</p>
+              <pre class="case-evidence"><code>VERSION                        → 2.1
+docs/archive/v1.8/start.md     → [D1] python main.py</code></pre>
+              <p class="case-mechanisms">本步机制 · 工具请求与返回、补充上下文</p>
+            </li>
+            <li>
+              <h3>接上检索工具，第一次只找到旧文档</h3>
+              <p>现在试运行开发出的文档问答 Agent。模型请求检索，运行器调用只读工具并把结构化结果交回模型。把工具提供给外部 Agent 时，可以用 MCP 公布工具与参数。</p>
+              <pre class="case-evidence"><code>请求  search_docs(query="启动服务")
+返回  [D1] v1.8 · 启动 · python main.py</code></pre>
+              <p class="case-mechanisms">本步机制 · 工具协议、调用与观察</p>
+            </li>
+            <li>
+              <h3>根据返回调整检索，补齐 RAG 证据</h3>
+              <p>已有片段来自 v1.8，而当前项目是 v2.1。问答 Agent 带上版本条件再查，将两条带出处的片段交给模型写答案。</p>
+              <pre class="case-evidence"><code>请求  search_docs(query="启动服务", version="2.1")
+返回  [D2] docs/v2.1/deploy.md#启动服务 · python -m app</code></pre>
+              <p class="case-mechanisms">本步机制 · RAG、根据反馈调整、达到检索上限</p>
+            </li>
+            <li>
+              <h3>交给评审 Agent，找出无效引用</h3>
+              <p>编程 Agent 请负责测试的评审 Agent 核对文档问答结果。评审 Agent 用固定输出复现问题，回报以下失败用例。</p>
+              <pre class="case-evidence"><code>检索返回  [D1] [D2]
+模型输出  运行 python -m app [D9]
+验收失败  [D9] 未出现在检索结果中</code></pre>
+              <p class="case-mechanisms">本步机制 · 多智能体协作、评估</p>
+            </li>
+            <li>
+              <h3>修正引用校验，再跑三组回归</h3>
+              <p>编程 Agent 根据评审反馈加一道输出校验。对准备发出的答案，示例代码要求至少有一个查到的引用，因此拦下 [D9]。版本冲突时选当前资料，两次都没有当前资料时返回「依据不足」。</p>
+              <pre class="case-evidence"><code>retrieved_ids = {doc.id for doc in retrieved_docs}
+if not answer.citations or not set(answer.citations).issubset(retrieved_ids):
+    return "引用无法核实"</code></pre>
+              <p class="case-mechanisms">本步机制 · 反思、运行约束、回归验证</p>
+            </li>
+            <li>
+              <h3>给出带出处的答复，保留回归用例</h3>
+              <p><strong>问答 Agent</strong>：v2.1 请运行 <code>python -m app</code> [D2]。旧教程的 <code>python main.py</code> 适用于 v1.8 [D1]。</p>
+              <p><strong>编程 Agent</strong>：模拟复测覆盖版本冲突、无效引用和「依据不足」。三组用例保留在 <code>tests/test_docs_agent.py</code>，以后改提示词或检索规则时可以复测。经人工核对的问答和出处也可用于后续训练。</p>
+              <p class="case-mechanisms">本步机制 · 结果交付、停止与持续改进</p>
+            </li>
+          </ol>
+          <div id="case-controls" class="case-controls" hidden>
+            <button type="button" id="case-back" class="button case-back">上一步</button>
+            <button type="button" id="case-next" class="button">下一步</button>
           </div>
         </div>
         <details class="mechanism-outline">
-          <summary>查看完整知识结构与演示对应关系</summary>
-          <div class="mechanism-index">
-            <a href="context.html#model-guide">模型与提示</a><a href="context.html#context-guide">上下文与记忆</a><a href="context.html#rag-guide">RAG 与知识库</a><a href="context.html#tool-guide">工具、Skills 与协议</a><a href="context.html#paradigm-guide">规划与反思</a><a href="context.html#collaboration-guide">多智能体协作</a><a href="context.html#interaction-guide">多模态与交互</a><a href="context.html#evaluation-guide">Harness 与评估</a><a href="context.html#evolution-guide">训练与持续改进</a><a href="context.html#workflow-guide">Agent 与工作流</a>
-          </div>
-          <p>示例需求不限制输入范围；系统根据具体问题选择相关机制，不是所有 Agent 都必须包含全部扩展能力。本页默认不训练模型、不保存长期记忆，也不启动真实工具或多个 Agent；模型生成的步骤也遵守这一范围。</p>
+          <summary>对照 12 项 Agent 机制</summary>
+          <table class="coverage-table">
+            <thead><tr><th scope="col">机制</th><th scope="col">在案例中的位置</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="context.html#context-guide">澄清</a></th><td>第 2 步模拟确认版本来源、检索上限和回答顺序。</td></tr>
+              <tr><th scope="row"><a href="context.html#model-guide">模型与上下文</a></th><td>第 3、6 步把问题、规则和检索片段交给模型。</td></tr>
+              <tr><th scope="row"><a href="context.html#context-guide">记忆</a></th><td>第 2 步记录本轮回答偏好，第 9 步先给命令、再列出处。跨会话记忆可另行扩展。</td></tr>
+              <tr><th scope="row"><a href="context.html#rag-guide">RAG</a></th><td>第 5、6 步检索文档并按版本补查，第 9 步用查到的片段回答。</td></tr>
+              <tr><th scope="row"><a href="context.html#tool-guide">工具与协议</a></th><td>第 5 步演示工具名、参数和返回字段。实际项目可通过 MCP 暴露同类工具。</td></tr>
+              <tr><th scope="row"><a href="context.html#paradigm-guide">规划</a></th><td>第 3 步拆分检索、问答与测试，第 6 步依据工具返回调整检索。</td></tr>
+              <tr><th scope="row"><a href="context.html#paradigm-guide">反思</a></th><td>第 8 步根据失败用例补上引用校验。校验范围是引用编号是否出现在检索结果里。</td></tr>
+              <tr><th scope="row"><a href="context.html#collaboration-guide">多智能体协作</a></th><td>第 7 步模拟委派测试，评审 Agent 把失败用例交回编程 Agent。</td></tr>
+              <tr><th scope="row"><a href="context.html#interaction-guide">交互</a></th><td>第 1、2、9 步依次接收需求、追问约定、交付答复。</td></tr>
+              <tr><th scope="row"><a href="context.html#evaluation-guide">Harness</a></th><td>第 3、5、8 步展示运行器记录次数、执行只读工具和校验输出。</td></tr>
+              <tr><th scope="row"><a href="context.html#evaluation-guide">评估与停止</a></th><td>第 7 至 9 步演示评审与回归。查足证据则回答，查满两次仍缺证据则说明依据不足。</td></tr>
+              <tr><th scope="row"><a href="context.html#evolution-guide">持续改进与训练</a></th><td>第 9 步把失败用例留作后续回归。积累经过审核的样本后，可扩展到模型训练。</td></tr>
+            </tbody>
+          </table>
         </details>
       </section>
       <details class="lab-extra" id="quiz-panel">
@@ -93,18 +144,18 @@
 <input type="radio" name="q0" value="1"> 外部程序或工具运行环境</label>
 </fieldset>
 <fieldset>
-<legend>2. 用户偏好和场馆开放时间如何区分？</legend>
+<legend>2. 用户的回答偏好和检索工具状态如何区分？</legend>
 <label class="choice">
-<input type="radio" name="q1" value="0" required> 偏好可作为记忆，开放时间需查询核实</label>
+<input type="radio" name="q1" value="0" required> 偏好可以记住，工具状态要根据本轮调用核实</label>
 <label class="choice">
 <input type="radio" name="q1" value="1"> 都作为永不改变的记忆保存</label>
 </fieldset>
 <fieldset>
 <legend>3. 本实验中的模型和工具数据来自哪里？</legend>
 <label class="choice">
-<input type="radio" name="q2" value="0" required> 模型与地点、价格都来自实时服务</label>
+<input type="radio" name="q2" value="0" required> 模型与工具都连接实时服务</label>
 <label class="choice">
-<input type="radio" name="q2" value="1"> 模型真实生成流程，工具请求、检索资料与返回结果均为模拟</label>
+<input type="radio" name="q2" value="1"> 流程、工具请求与返回值都是预设的教学示例</label>
 </fieldset>
 <button class="button" type="submit">提交答案</button>
           </form>
@@ -122,12 +173,32 @@
               <audio controls preload="metadata" src="assets/agent-intro.wav">浏览器不支持音频播放。</audio>
               <details>
                 <summary>阅读中文讲解稿</summary>
-                <p>模型根据目标和上下文决定下一步。工具由外部程序执行，并把结果返回上下文。下一轮决策使用这些结果。当任务完成或达到限制，系统停止循环。记忆与知识库承担不同职责。本页接入真实模型生成流程，但其中工具、知识库与业务动作都是模拟，不代表实际执行。</p>
+                <p>模型根据目标和上下文决定下一步。工具由外部程序执行，并把结果返回上下文。下一轮决策使用这些结果。当任务完成或达到限制，系统停止循环。记忆与知识库承担不同职责。实验页用预设案例说明这些环节。</p>
               </details>
             </article>
             <article>
               <h3>信息流转动画</h3>
-              <img class="diagram" src="assets/agent-loop.svg" width="560" height="400" alt="动画沿模型、工具、上下文循环展示信息流转">
+              <svg class="agent-loop diagram" role="img" aria-label="动画沿模型、工具、上下文循环展示信息流转" xmlns="http://www.w3.org/2000/svg" width="560" height="400" viewBox="0 0 560 400">
+                <style>.agent-loop text{font-family:Microsoft YaHei,sans-serif;fill:#163a5c}.agent-loop .small{font-size:13px;fill:#66737d}.agent-loop .title{font-size:22px}.agent-loop .dot{fill:#e8f45a}@media(prefers-reduced-motion:reduce){.agent-loop .dot{display:none}}</style>
+                <path d="M160 120 H400 Q460 120 460 180 V240 Q460 290 400 290 H160 Q100 290 100 240 V180 Q100 120 160 120Z" stroke="#a6b4c3" stroke-width="2" fill="none"/>
+                <path d="M320 115l8 5-8 5M335 285l-8 5 8 5" stroke="#a6b4c3" fill="none"/>
+                <circle class="dot" r="8">
+                <animateMotion dur="8s" repeatCount="indefinite" path="M160 120 H400 Q460 120 460 180 V240 Q460 290 400 290 H160 Q100 290 100 240 V180 Q100 120 160 120Z"/>
+                </circle>
+                <rect x="30" y="170" width="140" height="75" rx="3" fill="#fbf8ef" stroke="#b9c4d0"/>
+                <text x="100" y="202" text-anchor="middle" class="title">上下文</text>
+                <text x="100" y="225" text-anchor="middle" class="small">观察 · 目标 · 状态</text>
+                <rect x="210" y="80" width="140" height="75" rx="3" fill="#1d3bff"/>
+                <text x="280" y="112" text-anchor="middle" style="fill:#fff" class="title">模型</text>
+                <text x="280" y="135" text-anchor="middle" style="fill:#e8f45a" class="small">理解与决策</text>
+                <rect x="390" y="170" width="140" height="75" rx="3" fill="#fbf8ef" stroke="#b9c4d0"/>
+                <text x="460" y="202" text-anchor="middle" class="title">工具</text>
+                <text x="460" y="225" text-anchor="middle" class="small">查询 · 执行动作</text>
+                <text x="280" y="210" text-anchor="middle" style="font-family:Georgia;font-size:38px">Agent</text>
+                <text x="280" y="236" text-anchor="middle" class="small">观察 / 决策 / 行动</text>
+                <text x="280" y="324" text-anchor="middle" class="small">工具结果返回上下文，进入下一轮决策</text>
+                <text x="280" y="365" text-anchor="middle" style="font-size:10px;letter-spacing:3px">AGENTLAB / CONCEPT MAP</text>
+              </svg>
               <p class="caption">原创SVG动画，支持减少动态效果设置。</p>
             </article>
           </div>

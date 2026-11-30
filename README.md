@@ -1,25 +1,12 @@
-# AgentLab · 精简复现版
+# AgentLab · 纯前端版
 
-当前是已认可成品的运行代码，保留六页、原有插画、知识体系、搜索、测验与AI流程演示。使用原生 HTML/CSS/JavaScript 和 Python 标准库，不使用现成框架，不需要 npm、pip 或构建。
+直接打开 `dist/index.html` 可浏览。按学习通「网站系统模拟发布教学」使用 Baby Web Server 2.7.2 发布。
 
-## 启动
+1. 在 Baby Web Server 打开 Settings → General。
+2. Listen on port 填 `8080`，Web Pages 选项目内的 `dist` 文件夹，Default Page 填 `index.html`。
+3. 保存并点 Start，访问 http://127.0.0.1:8080/ 。演示结束点 Stop。
 
-1. 安装可用的 Python 3；已配置系统环境变量 DEEPSEEK_API_KEY 时无需重复设置。也可把本目录 .env.example 复制为 .env，在本机填写密钥。
-2. 双击“启动实验服务.cmd”，保持窗口打开。
-3. 浏览器访问 http://127.0.0.1:8084/ 。修改环境变量或 .env 后重启服务。
-
-未配置密钥时，图文、导航、图片热区、搜索、测验、音频与动画可以使用；AI生成会明确提示缺少配置。密钥只在后端读取，提交时不要带 .env。
-
-## 文件分工
-
-- dist/：六个 HTML、一份 whale-girl.css、两个 JavaScript 和实际使用的素材。
-- dist/tools.html：资料搜索、本站简介与来源许可；页内链接直达各区。
-- dist/site.js：图片热区、资源筛选、测验，三个独立的原生函数。
-- dist/mechanism.js：发送自然需求，绘制整轮模拟时间线与12项机制对照。
-- server.py：提供网页、配置状态和唯一的生成接口 POST /api/demo。
-- api_client.py：向 DeepSeek 官方地址发送 JSON 请求，处理网络与响应错误。
-- mechanism_service.py：提示词、数据校验、工具请求配对与体系覆盖检查。
-
-一次请求生成整轮教学演示，澄清问题和假设用户回复也由模型模拟。网页不执行业务工具，不训练模型，也不把假设当作用户事实。
-
-先读“复现导读.md”，再看“课设要求核对.md”。教师要求模拟发布，本版通过本机HTTP服务提供网页和AI接口，不需要公网域名。报告材料仍需单独整理。
+- 六个 HTML 页面共用一份 `dist/whale-girl.css`。
+- `dist/site.js` 处理首页图片热区、资料筛选和三道自测题。
+- 实验页用 JavaScript 逐步播放预设案例，并保留十二项机制对照。
+- 图像与音频在 `dist/assets`，SVG 动画内嵌在认识 Agent 页和实验页。

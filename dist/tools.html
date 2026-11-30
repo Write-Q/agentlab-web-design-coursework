@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，通过固定案例观察行动与反馈。">
     <title>资料与本站 · AgentLab学习馆</title>
     <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
-    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
-    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="whale-girl.css?v=static-7">
+    <script src="site.js?v=static-3" defer></script>
   </head>
   <body data-page="tools">
     <a class="skip" href="#main">跳到正文</a>
@@ -31,7 +31,7 @@
       <section class="hall-heading illustrated-heading">
         <div>
           <h1>资料与本站</h1>
-          <p class="lead">把主要教程、官方工具文档和本站说明集中在一起；先找资料，再看这个学习项目如何组织内容。</p>
+          <p class="lead">从 Agent 原理和 AI 编程入手，查找开发框架、工具接入、检索与评估的资料。</p>
           <nav class="cover-actions" aria-label="本页导航">
             <a class="button" href="#resources">查找资料</a>
             <a class="text-link" href="#about">关于本站</a>
@@ -43,53 +43,110 @@
       </section>
       <div class="resource-controls" id="resources">
         <label for="resource-search">搜索资料与工具</label>
-        <input id="resource-search" type="search" placeholder="输入名称或用途，例如 MCP、编程" autocomplete="off">
+        <input id="resource-search" type="search" placeholder="输入名称或主题，例如 RAG、MCP、评估" autocomplete="off">
         <div class="filter-bar" role="group" aria-label="资源分类">
-          <button data-resource-filter="all" aria-pressed="true">全部</button>
-          <button data-resource-filter="reading" aria-pressed="false">学习资料</button>
-          <button data-resource-filter="coding" aria-pressed="false">编程助手</button>
-          <button data-resource-filter="protocol" aria-pressed="false">工具协议</button>
-          <button data-resource-filter="automation" aria-pressed="false">自动化</button>
+          <button type="button" data-resource-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-resource-filter="reading" aria-pressed="false">学习资料</button>
+          <button type="button" data-resource-filter="coding" aria-pressed="false">编程助手</button>
+          <button type="button" data-resource-filter="framework" aria-pressed="false">Agent 开发</button>
+          <button type="button" data-resource-filter="protocol" aria-pressed="false">工具协议与技能</button>
+          <button type="button" data-resource-filter="automation" aria-pressed="false">浏览器自动化</button>
+          <button type="button" data-resource-filter="evaluation" aria-pressed="false">检索与评估</button>
         </div>
-        <p id="resource-count" class="caption" aria-live="polite">共6项资源</p>
+        <p id="resource-count" class="caption" aria-live="polite">共 14 项资源</p>
       </div>
       <section class="resource-group" data-resource-group>
-        <h2>核心教程</h2>
+        <h2>学习资料</h2>
         <div class="resource-grid">
-          <article class="resource-card resource-core" id="book" data-resource-category="reading" data-resource-text="深入理解 AI Agent 从模型、上下文与工具出发，理解Agent的设计原理与工程实践。 主要理论参考">
+          <article class="resource-card resource-core" id="book" data-resource-category="reading" data-resource-text="深入理解 AI Agent 从模型、上下文、工具与运行工程出发，理解 Agent 的系统组成。 李博杰 设计原理 工程实践 上下文 提示词">
             <h3>深入理解 AI Agent</h3>
             <p>从模型、上下文、工具与运行工程出发，理解 Agent 的系统组成。</p>
             <a class="text-link" href="https://github.com/bojieli/ai-agent-book" target="_blank" rel="noopener">阅读原始教程</a>
           </article>
-          <article class="resource-card resource-core" id="course" data-resource-category="reading" data-resource-text="Hello-Agents Datawhale 从零开始构建智能体 基础 范式 记忆 上下文 旅行助手 教程">
+          <article class="resource-card resource-core" id="course" data-resource-category="reading" data-resource-text="Hello-Agents 结合经典范式、记忆、上下文和案例，学习 Agent 的行动与反馈。 Datawhale 从零开始构建智能体 ReAct RAG 记忆 中文教程">
             <h3>Hello-Agents</h3>
             <p>结合经典范式、记忆、上下文和案例，学习 Agent 的行动与反馈。</p>
             <a class="text-link" href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">阅读原始教程</a>
           </article>
+          <article class="resource-card" id="effective-agents" data-resource-category="reading" data-resource-text="Anthropic · Building Effective Agents 用实例比较工作流和智能体，了解什么时候值得增加自主决策。 Anthropic 工作流 workflows Agent 模式 任务分解">
+            <h3>Anthropic · Building Effective Agents</h3>
+            <p>用实例比较工作流和智能体，了解什么时候值得增加自主决策。</p>
+            <a class="text-link" href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">阅读原文</a>
+          </article>
         </div>
       </section>
       <section class="resource-group" data-resource-group>
-        <h2>工具文档</h2>
+        <h2>编程助手</h2>
         <div class="resource-grid">
-          <article class="resource-card" id="claude" data-resource-category="coding" data-resource-text="Claude Code 文档 查阅编程助手的使用方式、配置与工具相关说明。 官方文档">
+          <article class="resource-card" id="claude" data-resource-category="coding" data-resource-text="Claude Code 文档 了解编程 Agent 如何理解代码库、调用工具和协助修改代码。 Anthropic AI 编程助手 开发 终端 代码库">
             <h3>Claude Code 文档</h3>
-            <p>编程助手的使用、配置与工具调用说明。</p>
+            <p>了解编程 Agent 如何理解代码库、调用工具和协助修改代码。</p>
             <a class="text-link" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">查看官方文档</a>
           </article>
-          <article class="resource-card" id="cursor" data-resource-category="coding" data-resource-text="Cursor 文档 了解编辑器中的Agent、规则和MCP相关功能。 官方文档">
+          <article class="resource-card" id="cursor" data-resource-category="coding" data-resource-text="Cursor 文档 查阅编辑器内的 Agent、项目规则与 MCP 配置。 AI 编程助手 IDE rules 编辑器 开发">
             <h3>Cursor 文档</h3>
-            <p>编辑器内的 Agent、规则与 MCP 配置说明。</p>
+            <p>查阅编辑器内的 Agent、项目规则与 MCP 配置。</p>
             <a class="text-link" href="https://cursor.com/docs" target="_blank" rel="noopener">查看官方文档</a>
           </article>
-          <article class="resource-card" id="mcp" data-resource-category="protocol" data-resource-text="MCP 官方文档 理解模型应用如何通过协议连接外部工具与数据源。 协议文档">
+          <article class="resource-card" id="codex" data-resource-category="coding" data-resource-text="OpenAI Codex 了解如何在终端用编程 Agent 阅读代码、修改文件和运行测试。 AI 编程助手 代码审查 调试 终端">
+            <h3>OpenAI Codex</h3>
+            <p>了解如何在终端用编程 Agent 阅读代码、修改文件和运行测试。</p>
+            <a class="text-link" href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+        </div>
+      </section>
+      <section class="resource-group" data-resource-group>
+        <h2>Agent 开发与编排</h2>
+        <div class="resource-grid">
+          <article class="resource-card" id="agents-sdk" data-resource-category="framework" data-resource-text="OpenAI Agents SDK 从 Python 示例理解工具调用、多 Agent 交接与运行追踪。 开发框架 Python SDK tools handoff tracing 多智能体">
+            <h3>OpenAI Agents SDK</h3>
+            <p>从 Python 示例理解工具调用、多 Agent 交接与运行追踪。</p>
+            <a class="text-link" href="https://openai.github.io/openai-agents-python/" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+          <article class="resource-card" id="langgraph" data-resource-category="framework" data-resource-text="LangGraph 用节点、边和共享状态组织 Agent 工作流，查阅中断、恢复与人工确认。 开发框架 Python 编排 状态机 graph human-in-the-loop">
+            <h3>LangGraph</h3>
+            <p>用节点、边和共享状态组织 Agent 工作流，查阅中断、恢复与人工确认。</p>
+            <a class="text-link" href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+          <article class="resource-card" id="google-adk" data-resource-category="framework" data-resource-text="Google Agent Development Kit 查阅如何组装多工具 Agent、安排协作，并处理重试和超时。 Google ADK 开发框架 编排 Python 多智能体 任务协作">
+            <h3>Google Agent Development Kit</h3>
+            <p>查阅如何组装多工具 Agent、安排协作，并处理重试和超时。</p>
+            <a class="text-link" href="https://adk.dev/" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+        </div>
+      </section>
+      <section class="resource-group" data-resource-group>
+        <h2>工具接入与自动化</h2>
+        <div class="resource-grid">
+          <article class="resource-card" id="mcp" data-resource-category="protocol" data-resource-text="MCP 官方文档 了解模型应用怎样通过统一协议访问外部工具、资源和提示。 Model Context Protocol 工具调用 数据源 接入 标准 协议">
             <h3>MCP 官方文档</h3>
-            <p>模型应用连接外部工具与数据源的协议说明。</p>
+            <p>了解模型应用怎样通过统一协议访问外部工具、资源和提示。</p>
             <a class="text-link" href="https://modelcontextprotocol.io/introduction" target="_blank" rel="noopener">查看官方文档</a>
           </article>
-          <article class="resource-card" id="playwright" data-resource-category="automation" data-resource-text="Playwright 查阅浏览器自动化与网页测试的工具文档。 工具文档">
-            <h3>Playwright</h3>
-            <p>浏览器自动化与网页测试的使用文档。</p>
-            <a class="text-link" href="https://playwright.dev" target="_blank" rel="noopener">查看官方文档</a>
+          <article class="resource-card" id="agent-skills" data-resource-category="protocol" data-resource-text="Agent Skills 规范 查阅 SKILL.md 的结构，了解怎样把任务说明和辅助资源封装成可复用技能。 Skills Agent 技能 SKILL.md 上下文 渐进式加载 标准">
+            <h3>Agent Skills 规范</h3>
+            <p>查阅 SKILL.md 的结构，了解怎样把任务说明和辅助资源封装成可复用技能。</p>
+            <a class="text-link" href="https://agentskills.io/specification" target="_blank" rel="noopener">查看官方规范</a>
+          </article>
+          <article class="resource-card" id="playwright" data-resource-category="automation" data-resource-text="Playwright MCP 查看怎样把浏览器操作提供给 Agent，用于访问页面和验证网页行为。 Microsoft 浏览器自动化 网页测试 工具调用">
+            <h3>Playwright MCP</h3>
+            <p>查看怎样把浏览器操作提供给 Agent，用于访问页面和验证网页行为。</p>
+            <a class="text-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">查看官方项目</a>
+          </article>
+        </div>
+      </section>
+      <section class="resource-group" data-resource-group>
+        <h2>检索与评估</h2>
+        <div class="resource-grid">
+          <article class="resource-card" id="llamaindex" data-resource-category="evaluation" data-resource-text="LlamaIndex · Agent 与文档检索 查阅基于文档数据的 Agent 应用示例，理解检索如何支持问答。 RAG Agentic RAG 检索增强 知识库 文档问答 LlamaIndex">
+            <h3>LlamaIndex · Agent 与文档检索</h3>
+            <p>查阅基于文档数据的 Agent 应用示例，理解检索如何支持问答。</p>
+            <a class="text-link" href="https://developers.llamaindex.ai/python/framework/use_cases/agents/" target="_blank" rel="noopener">查看官方文档</a>
+          </article>
+          <article class="resource-card" id="langsmith" data-resource-category="evaluation" data-resource-text="LangSmith · Agent 评估 用测试数据和评分规则比较 Agent 版本，利用运行记录定位回归。 评估 evaluation evals tracing 追踪 回归测试 测试集">
+            <h3>LangSmith · Agent 评估</h3>
+            <p>用测试数据和评分规则比较 Agent 版本，利用运行记录定位回归。</p>
+            <a class="text-link" href="https://docs.langchain.com/langsmith/evaluation" target="_blank" rel="noopener">查看官方文档</a>
           </article>
         </div>
       </section>
@@ -109,7 +166,7 @@
             </div>
             <div>
               <dt>实现方式</dt>
-              <dd>原生 HTML、CSS、JavaScript 与 Python 本地服务</dd>
+              <dd>原生 HTML、CSS、JavaScript，使用 Baby Web Server 本地发布</dd>
             </div>
           </dl>
         </div>
@@ -127,7 +184,7 @@
         </ul>
         <details open>
           <summary>实验如何运行？</summary>
-          <p>DeepSeek 生成一轮教学流程。澄清问答、工具调用、RAG 片段、记忆和角色协作均为模拟，并在时间线上注明。</p>
+          <p>实验页使用固定案例展示澄清、工具请求、RAG 片段和反馈调整。点击「下一步」依次查看，可以返回复核。</p>
         </details>
         <details>
           <summary>插画与多媒体来自哪里？</summary>

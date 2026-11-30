@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，在真实模型实验中观察行动与反馈。">
+    <meta name="description" content="认识 AI Agent：学习模型、上下文与工具，通过固定案例观察行动与反馈。">
     <title>知识体系 · AgentLab学习馆</title>
     <link rel="icon" type="image/svg+xml" href="assets/agentlab-mark.svg">
-    <link rel="stylesheet" href="whale-girl.css?v=lean-2">
+    <link rel="stylesheet" href="whale-girl.css?v=static-7">
   </head>
   <body data-page="context">
     <a class="skip" href="#main">跳到正文</a>
@@ -102,7 +102,7 @@
               <p><strong>Agentic RAG</strong>让 Agent 按任务决定何时检索、怎样改写查询，以及是否继续查证。</p>
             </div>
             <p>RAG 是一种知识获取方式，可以被 Agent 当作工具使用；检索问答也可以独立存在。检索命中仍需检查相关性、时效与来源。</p>
-            <p class="implementation-note">本站实验目前检索的是两份教程的人工章节索引，没有对全文进行分块与向量检索；这里讲解原理，不将现有实验称为完整 RAG 系统。</p>
+            <p class="implementation-note">本站实验用预设项目文档片段展示检索结果如何进入编程 Agent 的上下文。</p>
             <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter3.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 知识库与 RAG</a> · <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md" target="_blank" rel="noopener">Hello-Agents · 记忆与检索 §8.3</a></p>
           </article>
           <article class="knowledge-article" id="tool-guide">
@@ -180,7 +180,7 @@
               </div>
             </dl>
             <p>构建系统可以采用原生代码、Agent 框架或低代码平台，关键仍是明确模块与数据流。运行程序需要管理工具权限、状态、超时和次数上限，记录日志并处理失败。检索材料属于参考数据，不能直接成为越权操作的指令。</p>
-            <p class="knowledge-example">流程演示展示模型生成的教学步骤，不能据此评估真实任务成功率。本页不执行业务工具；演示中的核验结论仍是模拟，不代表现实任务已经完成。</p>
+            <p class="knowledge-example">案例把核验规则写进固定步骤。示例结论只用于讲解处理过程，任务成功率需要用真实执行记录评估。</p>
             <p class="knowledge-sources">对照原文：<a href="https://github.com/bojieli/ai-agent-book/blob/main/book/chapter7.md" target="_blank" rel="noopener">《深入理解 AI Agent》· 评估</a> · <a href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">Hello-Agents · 性能评估</a></p>
           </article>
           <article class="knowledge-article" id="evolution-guide">

@@ -50,6 +50,39 @@ function setupResourceFilter() {
   showResources();
 }
 
+// 实验页：用当前下标控制案例显示哪一步。
+function setupCasePlayer() {
+  const list = document.getElementById('case-steps');
+  if (!list) return;
+  const steps = [...list.children];
+  const progress = document.getElementById('case-progress');
+  const controls = document.getElementById('case-controls');
+  const back = document.getElementById('case-back');
+  const next = document.getElementById('case-next');
+  let current = 0;
+
+  function showStep() {
+    steps.forEach((step, index) => { step.hidden = index !== current; });
+    progress.textContent = '第 ' + (current + 1) + ' / ' + steps.length + ' 步';
+    back.disabled = current === 0;
+    next.textContent = current === steps.length - 1 ? '重新开始' : '下一步';
+  }
+
+  back.addEventListener('click', () => {
+    current--;
+    showStep();
+    if (current === 0) next.focus();
+  });
+  next.addEventListener('click', () => {
+    current = (current + 1) % steps.length;
+    showStep();
+  });
+  list.parentElement.classList.add('is-playing');
+  showStep();
+  progress.hidden = false;
+  controls.hidden = false;
+}
+
 // 实验页：收集选择、逐题比较，再显示得分与解释。
 function setupQuiz() {
   const form = document.getElementById('quiz-form');
@@ -57,8 +90,8 @@ function setupQuiz() {
   const correct = [1, 0, 1];
   const explanations = [
     '真实系统中的工具请求由外部程序执行，发出请求不等于执行成功。',
-    '偏好可以作为记忆，开放时间是需要核实的外部信息。',
-    '本页真实调用模型生成教学流程，工具请求、资料片段与业务结果均为模拟。'
+    '偏好可以作为记忆，工具状态要依据当前调用的结果。',
+    '流程、工具请求、资料片段与业务结果均为预设的教学示例。'
   ];
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -84,4 +117,5 @@ function setupQuiz() {
 }
 setupImageMap();
 setupResourceFilter();
+setupCasePlayer();
 setupQuiz();
